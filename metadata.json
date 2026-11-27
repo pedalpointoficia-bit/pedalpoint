@@ -1,0 +1,6 @@
+{
+  "name": "PedalPoint — Sistema de Bicicletário",
+  "description": "Sistema PWA completo de controle de acesso, captura de fotos, leitura QR, impressão térmica e gestão financeira de bicicletário.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

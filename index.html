@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PedalPoint — Sistema de Bicicletário</title>
+    <meta name="description" content="Sistema PWA completo de controle de acesso, captura de fotos, leitura QR, impressão térmica e gestão financeira de bicicletário." />
+    <meta property="og:title" content="PedalPoint — Sistema de Bicicletário" />
+    <meta property="og:description" content="Controle profissional de acesso, captura de fotos, leitura QR e gestão de bicicletário." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#1e3a8a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PedalPoint" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      // Capturador global de erros para prevenção contra tela branca
+      window.addEventListener('error', function(event) {
+        console.error('PedalPoint Global Error:', event.error || event.message);
+        var root = document.getElementById('root');
+        if (root && root.children.length === 0) {
+          var box = document.getElementById('pedalpoint-fallback-box');
+          if (!box) {
+            box = document.createElement('div');
+            box.id = 'pedalpoint-fallback-box';
+            box.style.cssText = 'position:fixed;inset:0;background:#0f172a;color:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;z-index:999999;font-family:sans-serif;text-align:center;';
+            box.innerHTML = '<div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:32px;max-width:480px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);"><div style="font-size:40px;margin-bottom:12px;">⚠️</div><h2 style="font-size:20px;font-weight:bold;margin-bottom:8px;">PedalPoint — Carregamento</h2><p style="font-size:14px;color:#94a3b8;margin-bottom:20px;">Houve uma pausa no carregamento da tela. Clique abaixo para recarregar com segurança.</p><button onclick="window.location.reload()" style="background:#10b981;color:#0f172a;font-weight:bold;padding:10px 20px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Recarregar Sistema</button></div>';
+            document.body.appendChild(box);
+          }
+        }
+      });
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-200 selection:text-blue-950">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

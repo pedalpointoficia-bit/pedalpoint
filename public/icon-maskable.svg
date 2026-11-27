@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="ppGradM" x1="12%" y1="12%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="50%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#6CC229" />
+    </linearGradient>
+    <linearGradient id="ppBikeGradM" x1="0%" y1="30%" x2="100%" y2="70%">
+      <stop offset="0%" stop-color="#004C97" />
+      <stop offset="50%" stop-color="#0082C8" />
+      <stop offset="100%" stop-color="#48B734" />
+    </linearGradient>
+  </defs>
+  <!-- Full bleed safe-zone background for maskable icon -->
+  <rect width="512" height="512" fill="url(#bgGrad)" />
+  <!-- Scaled to 72% centered for maskable safe zone -->
+  <g transform="translate(71.68, 71.68) scale(0.72)">
+    <path d="M256 36C153.3 36 70 119.3 70 222c0 114.6 134.8 206.7 175.7 232.6a19.5 19.5 0 0 0 20.6 0C307.2 428.7 442 336.6 442 222 442 119.3 358.7 36 256 36z" fill="url(#ppGradM)" />
+    <circle cx="256" cy="214" r="126" fill="#FFFFFF" />
+    <g fill="none" stroke="url(#ppBikeGradM)" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="177" cy="252" r="42" stroke-width="15" />
+      <circle cx="335" cy="252" r="42" stroke-width="15" />
+      <path d="M177 252l50-68h67l41 68" stroke-width="14" />
+      <path d="M227 184l26 68h-76" stroke-width="14" />
+      <path d="M253 252l41-68" stroke-width="14" />
+      <path d="M227 184l-11-26" stroke-width="13" />
+      <path d="M196 156h38" stroke-width="14" />
+      <path d="M294 184l-9-30h-22" stroke-width="14" />
+    </g>
+    <g fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M112 310h98l20-16" />
+      <path d="M400 310h-98l-20-16" />
+    </g>
+    <circle cx="96" cy="310" r="13" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="8" />
+    <circle cx="416" cy="310" r="13" fill="#FFFFFF" stroke="#6CC229" stroke-width="8" />
+  </g>
+</svg>

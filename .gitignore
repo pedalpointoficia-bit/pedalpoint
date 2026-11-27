@@ -1,0 +1,21 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Banco de dados e chaves de segurança locais
+data/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Arquivos temporários e backups
+*.zip
+_zip_extraido/
+desktop.ini
