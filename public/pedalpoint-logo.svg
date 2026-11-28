@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 580" width="512" height="580">
+  <defs>
+    <linearGradient id="ppLogoGrad" x1="12%" y1="12%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#0052A5" />
+      <stop offset="42%" stop-color="#0095D9" />
+      <stop offset="72%" stop-color="#19A95C" />
+      <stop offset="100%" stop-color="#6CC229" />
+    </linearGradient>
+    <linearGradient id="ppLogoBike" x1="0%" y1="30%" x2="100%" y2="70%">
+      <stop offset="0%" stop-color="#004C97" />
+      <stop offset="50%" stop-color="#0082C8" />
+      <stop offset="100%" stop-color="#48B734" />
+    </linearGradient>
+    <linearGradient id="ppTextPedal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#004C97" />
+      <stop offset="100%" stop-color="#007AC2" />
+    </linearGradient>
+    <linearGradient id="ppTextPoint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#35A938" />
+      <stop offset="100%" stop-color="#6CC229" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="256" cy="434" rx="80" ry="10" fill="#0F172A" opacity="0.12" />
+  <path d="M256 26C159 26 80 105 80 202c0 108 128 196 166 220a18 18 0 0 0 20 0c38-24 166-112 166-220 0-97-79-176-176-176z" fill="url(#ppLogoGrad)" />
+  <circle cx="256" cy="194" r="118" fill="#FFFFFF" />
+  <g fill="none" stroke="url(#ppLogoBike)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="182" cy="230" r="39" stroke-width="14" />
+    <circle cx="330" cy="230" r="39" stroke-width="14" />
+    <path d="M182 230l47-63h63l38 63" stroke-width="13" />
+    <path d="M229 167l24 63h-71" stroke-width="13" />
+    <path d="M253 230l39-63" stroke-width="13" />
+    <path d="M229 167l-10-24" stroke-width="12" />
+    <path d="M200 141h36" stroke-width="13" />
+    <path d="M292 167l-8-28h-21" stroke-width="13" />
+  </g>
+  <g fill="none" stroke="url(#ppLogoBike)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 284h92l18-14" />
+    <path d="M392 284h-92l-18-14" />
+  </g>
+  <circle cx="105" cy="284" r="12" fill="#FFFFFF" stroke="#0052A5" stroke-width="7" />
+  <circle cx="407" cy="284" r="12" fill="#FFFFFF" stroke="#6CC229" stroke-width="7" />
+  <text x="256" y="532" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="82" letter-spacing="-2">
+    <tspan fill="url(#ppTextPedal)">Pedal</tspan><tspan fill="url(#ppTextPoint)">Point</tspan>
+  </text>
+</svg>

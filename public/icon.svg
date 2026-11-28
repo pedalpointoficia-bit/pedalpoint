@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="ppGrad" x1="12%" y1="12%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#0052A5" />
+      <stop offset="42%" stop-color="#0095D9" />
+      <stop offset="72%" stop-color="#19A95C" />
+      <stop offset="100%" stop-color="#6CC229" />
+    </linearGradient>
+    <linearGradient id="ppBikeGrad" x1="0%" y1="30%" x2="100%" y2="70%">
+      <stop offset="0%" stop-color="#004C97" />
+      <stop offset="50%" stop-color="#0082C8" />
+      <stop offset="100%" stop-color="#48B734" />
+    </linearGradient>
+  </defs>
+  <!-- Subtle shadow under pin -->
+  <ellipse cx="256" cy="466" rx="84" ry="11" fill="#0F172A" opacity="0.12" />
+  <!-- Outer Map Pin -->
+  <path d="M256 36C153.3 36 70 119.3 70 222c0 114.6 134.8 206.7 175.7 232.6a19.5 19.5 0 0 0 20.6 0C307.2 428.7 442 336.6 442 222 442 119.3 358.7 36 256 36z" fill="url(#ppGrad)" />
+  <!-- Inner Gloss Arc -->
+  <path d="M256 50c-95 0-172 77-172 172 0 18.5 3 36.4 8.5 53.2C97 166 169 86 256 86s159 80 163.5 189.2c5.5-16.8 8.5-34.7 8.5-53.2 0-95-77-172-172-172z" fill="#FFFFFF" opacity="0.14" />
+  <!-- White Circular Cutout -->
+  <circle cx="256" cy="214" r="126" fill="#FFFFFF" />
+  <!-- Bicycle Silhouette inside circle -->
+  <g fill="none" stroke="url(#ppBikeGrad)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left Wheel -->
+    <circle cx="177" cy="252" r="42" stroke-width="15" />
+    <!-- Right Wheel -->
+    <circle cx="335" cy="252" r="42" stroke-width="15" />
+    <!-- Frame -->
+    <path d="M177 252l50-68h67l41 68" stroke-width="14" />
+    <path d="M227 184l26 68h-76" stroke-width="14" />
+    <path d="M253 252l41-68" stroke-width="14" />
+    <!-- Seatpost & Saddle -->
+    <path d="M227 184l-11-26" stroke-width="13" />
+    <path d="M196 156h38" stroke-width="14" />
+    <!-- Stem & Handlebars -->
+    <path d="M294 184l-9-30h-22" stroke-width="14" />
+  </g>
+  <!-- Bottom Rack / Pin Brackets with Nodes -->
+  <g fill="none" stroke="url(#ppBikeGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M112 310h98l20-16" />
+    <path d="M400 310h-98l-20-16" />
+  </g>
+  <circle cx="96" cy="310" r="13" fill="#FFFFFF" stroke="#0052A5" stroke-width="8" />
+  <circle cx="416" cy="310" r="13" fill="#FFFFFF" stroke="#6CC229" stroke-width="8" />
+</svg>
