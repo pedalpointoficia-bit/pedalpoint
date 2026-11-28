@@ -200,6 +200,17 @@ interface RateBucketEntry {
 
 const rateBuckets = new Map<string, RateBucketEntry>();
 
+// Limpeza periódica de buckets expirados para evitar memory leak
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, entry] of rateBuckets.entries()) {
+    // Remove entradas bloqueadas que já passaram 30min após o bloqueio expirar
+    if (entry.blockedUntil < now && now - entry.firstFailureAt > 30 * 60 * 1000) {
+      rateBuckets.delete(key);
+    }
+  }
+}, 10 * 60 * 1000); // Executar a cada 10 minutos
+
 export function checkRateLimit(
   bucket: string,
   key: string,

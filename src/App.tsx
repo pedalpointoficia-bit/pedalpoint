@@ -17,6 +17,7 @@ import {
   cacheBikes,
   cacheSettings,
   clearOutbox,
+  clearPrivateData,
   getCachedBikes,
   getCachedSettings,
   getOutboxCounts,
@@ -383,6 +384,8 @@ function ManagerRouteRoot({ onNavigateHome }: { onNavigateHome: () => void }) {
     } catch {
       // ignora erro de rede ao sair
     }
+    // Limpa dados privados de clientes/bikes do IndexedDB ao fazer logout
+    await clearPrivateData();
     writeStoredSession(MANAGER_SESSION_STORAGE_KEY, null);
     writeStoredSession(OPERATOR_SESSION_STORAGE_KEY, null);
     setManagerSession(null);
@@ -498,6 +501,8 @@ function OperatorRouteRoot({
     } catch {
       // ignora erro de rede ao sair
     }
+    // Limpa dados privados de clientes/bikes do IndexedDB ao fazer logout
+    await clearPrivateData();
     writeStoredSession(OPERATOR_SESSION_STORAGE_KEY, null);
     writeStoredSession(MANAGER_SESSION_STORAGE_KEY, null);
     setOperatorSession(null);

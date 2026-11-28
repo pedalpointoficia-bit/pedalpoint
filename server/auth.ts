@@ -111,10 +111,12 @@ export function verifySessionTokenFormat(token: string): TokenPayload | null {
 }
 
 export function getClientIp(req: Request): string {
+  // Prioriza CF-Connecting-IP (IP real quando tráfego passa pelo Cloudflare)
+  const cfIp = req.headers['cf-connecting-ip'];
+  if (typeof cfIp === 'string' && cfIp.trim()) return cfIp.trim();
+  // Fallback: X-Forwarded-For (primeiro IP da lista)
   const xff = req.headers['x-forwarded-for'];
-  if (typeof xff === 'string' && xff.trim()) {
-    return xff.split(',')[0].trim();
-  }
+  if (typeof xff === 'string' && xff.trim()) return xff.split(',')[0].trim();
   return req.ip || req.socket?.remoteAddress || 'unknown';
 }
 

@@ -109,8 +109,8 @@ const RESTRICTED_HTML_PATHS = new Set([
 function setAuthCookie(res: Response, name: string, token: string, ttlMs: number): void {
   res.cookie(name, token, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: isProduction && process.env.FORCE_HTTPS_COOKIE === 'true',
+    sameSite: 'strict', // Mais seguro que 'lax' — bloqueia envio cross-site em qualquer navegação
+    secure: isProduction, // HTTPS obrigatório em produção
     path: '/',
     maxAge: ttlMs,
   });
@@ -156,7 +156,75 @@ function renderAccessDeniedHtml(username: string): string {
 async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '15mb' }));
+
+  // ─── Remover cabeçalho X-Powered-By (não expor tecnologia do servidor) ───
+  app.disable('x-powered-by');
+
+  // ─── Cabeçalhos de Segurança HTTP (OWASP) ────────────────────────────────
+  app.use((_req, res, next) => {
+    // Proteção contra Clickjacking
+    res.setHeader('X-Frame-Options', 'DENY');
+    // Impede MIME-type sniffing
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    // Política de referência — não vaza URL de origem em cross-origin
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    // Restringe permissões de APIs do navegador
+    res.setHeader('Permissions-Policy', 'camera=(self), geolocation=(), microphone=(), payment=()');
+    // Proteção contra ataques de abertura de janela cross-origin
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+    // Restringe carregamento de recursos a mesma origem
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    // HSTS — força HTTPS em produção (1 ano)
+    if (isProduction) {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+    }
+    // Content Security Policy
+    const cspDirectives = [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval'", // unsafe-eval necessário para Vite HMR
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob:",
+      "font-src 'self' data:",
+      "connect-src 'self'",
+      "worker-src 'self' blob:",
+      "manifest-src 'self'",
+      "frame-ancestors 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "object-src 'none'",
+    ].join('; ');
+    res.setHeader('Content-Security-Policy', cspDirectives);
+    next();
+  });
+
+  // ─── Proteção Anti-CSRF via cabeçalho customizado ────────────────────────
+  // Requisições de mutação (POST/PUT/PATCH/DELETE) devem ter X-Requested-With
+  // ou Origin compatível com a aplicação. Isso bloqueia requisições cross-site
+  // simples enviadas por forms ou iframes maliciosos.
+  const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+  app.use((req, res, next) => {
+    if (!SAFE_METHODS.has(req.method)) {
+      const origin = req.headers['origin'];
+      const xRequested = req.headers['x-requested-with'];
+      const appUrl = process.env.APP_URL || '';
+      // Permite se tem X-Requested-With (axios/fetch customizado) OU origem válida
+      const originOk = !origin || !appUrl || origin.startsWith(appUrl);
+      if (!xRequested && !originOk) {
+        res.status(403).json({ error: 'Requisição bloqueada: origem não autorizada.' });
+        return;
+      }
+    }
+    next();
+  });
+
+  // ─── Limite de Payload Granular (Anti-DoS) ────────────────────────────────
+  // Rotas de foto/sync aceitam até 15MB; demais rotas aceitam apenas 100KB
+  const LARGE_PAYLOAD_ROUTES = ['/api/bikes', '/api/sync', '/api/operator/bikes', '/api/manager/bikes'];
+  app.use((req, res, next) => {
+    const isLarge = LARGE_PAYLOAD_ROUTES.some(r => req.path.startsWith(r));
+    const limit = isLarge ? '15mb' : '100kb';
+    express.json({ limit })(req, res, next);
+  });
 
   // Limpeza periódica de sessões e desafios expirados e sincronização da conta exclusiva do proprietário
   cleanupExpiredAuthRecords();
@@ -237,6 +305,37 @@ async function startServer() {
 
     const { clientName, clientPhone, bikeModel, bikeColor, notes, photoData, paymentStatus, entryIso } =
       req.body ?? {};
+
+    // Validação de tamanho máximo dos campos de texto (proteção contra DoS e injeção)
+    const MAX_TEXT = 200;
+    const MAX_PHONE = 30;
+    if (typeof clientName === 'string' && clientName.length > MAX_TEXT) {
+      res.status(400).json({ error: 'Nome do cliente muito longo.' });
+      return;
+    }
+    if (typeof clientPhone === 'string' && clientPhone.length > MAX_PHONE) {
+      res.status(400).json({ error: 'Telefone inválido.' });
+      return;
+    }
+    if (typeof bikeModel === 'string' && bikeModel.length > MAX_TEXT) {
+      res.status(400).json({ error: 'Modelo da bicicleta muito longo.' });
+      return;
+    }
+    if (typeof bikeColor === 'string' && bikeColor.length > MAX_TEXT) {
+      res.status(400).json({ error: 'Cor da bicicleta muito longa.' });
+      return;
+    }
+    if (typeof notes === 'string' && notes.length > 500) {
+      res.status(400).json({ error: 'Observações muito longas (máx. 500 caracteres).' });
+      return;
+    }
+    // Valida que photoData é realmente uma imagem base64 válida
+    if (photoData !== undefined && photoData !== null && typeof photoData === 'string') {
+      if (!photoData.startsWith('data:image/')) {
+        res.status(400).json({ error: 'Formato de imagem inválido.' });
+        return;
+      }
+    }
 
     try {
       const actorName = req.authUser ? `${req.authUser.fullName} (@${req.authUser.username})` : 'Operador';
@@ -1408,6 +1507,15 @@ async function startServer() {
 
     if (stationName.length < 2) {
       res.status(400).json({ error: 'Informe o nome do bicicletário.' });
+      return;
+    }
+    // Validação de tamanho máximo para evitar injeção e DoS
+    if (stationName.length > 100) {
+      res.status(400).json({ error: 'Nome do bicicletário muito longo (máx. 100 caracteres).' });
+      return;
+    }
+    if (managerName.length > 100) {
+      res.status(400).json({ error: 'Nome do gestor muito longo (máx. 100 caracteres).' });
       return;
     }
 

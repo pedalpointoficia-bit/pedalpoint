@@ -162,3 +162,33 @@ export async function clearOutbox(): Promise<void> {
     // ignore
   }
 }
+
+/**
+ * Limpa todos os dados privados armazenados no IndexedDB do navegador.
+ * Deve ser chamada no logout do Operador e do Gestor para proteger dados de clientes.
+ * Dados de configuração (settings) são preservados pois não são sensíveis.
+ */
+export async function clearPrivateData(): Promise<void> {
+  try {
+    const db = await openDB();
+    // Limpa bikes (dados de clientes, fotos) e fila offline
+    const stores: string[] = ['bikes', 'outboxEntries', 'outboxCheckouts'];
+    for (const storeName of stores) {
+      if (db.objectStoreNames.contains(storeName)) {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).clear();
+        await new Promise<void>((res, rej) => {
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error);
+        });
+      }
+    }
+    // Remove o cache de bicicletas do meta store (timestamp de sync)
+    if (db.objectStoreNames.contains('meta')) {
+      const txMeta = db.transaction('meta', 'readwrite');
+      txMeta.objectStore('meta').delete('bikes');
+    }
+  } catch (err) {
+    console.warn('[PedalPoint] clearPrivateData: falha ao limpar IndexedDB:', err);
+  }
+}
